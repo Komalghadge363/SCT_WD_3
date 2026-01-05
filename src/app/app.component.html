@@ -1,0 +1,40 @@
+<div [class.dark]="darkMode" class="wrapper">
+  <div class="topbar">
+    <h1>Tic Tac Toe</h1>
+    <div class="controls">
+      <div class="mode-select" role="tablist" aria-label="game mode">
+        <button (click)="selectMode('pvp')" [class.active]="mode==='pvp'">Player vs Player</button>
+        <button (click)="selectMode('cpu')" [class.active]="mode==='cpu'">Player vs Computer</button>
+      </div>
+      <div class="toggles">
+        <button class="toggle" (click)="toggleDark()" [attr.aria-pressed]="darkMode">
+          {{ darkMode ? 'Light mode' : 'Dark mode' }}
+        </button>
+        <button class="reset" (click)="resetGame()">Reset Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="status-row">
+    <div class="turn">Turn: <strong>{{ currentPlayer }}</strong></div>
+    <div class="result" *ngIf="winner"><strong>{{ winner }}</strong></div>
+  </div>
+
+  <main class="board" role="grid" aria-label="Tic Tac Toe board">
+    <button class="cell"
+            role="gridcell"
+            *ngFor="let cell of board; let i = index"
+            [class.win]="winningIndices.includes(i)"
+            [class.animate]="animatingIndex === i"
+            (click)="handleClick(i)"
+            [disabled]="gameOver || (mode==='cpu' && currentPlayer==='O')"
+            aria-label="cell {{i + 1}}">
+      <span class="mark" [style.opacity]="cell ? '1' : '0'">{{ cell }}</span>
+    </button>
+  </main>
+
+  <footer class="footer">
+    <div *ngIf="!winner && !gameOver" class="hint">Pick a mode and play — X starts</div>
+    <div *ngIf="gameOver && !winner" class="hint">It's a draw — well played!</div>
+  </footer>
+</div>
